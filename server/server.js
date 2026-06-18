@@ -55,10 +55,8 @@ app.use(
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-// Request logging in dev
-if (process.env.NODE_ENV === 'development') {
-  app.use(morgan('dev'));
-}
+// Request logging — 'combined' in prod (structured), 'dev' locally (coloured)
+app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 
 // Static uploads folder
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
